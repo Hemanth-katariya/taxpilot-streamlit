@@ -59,3 +59,17 @@ Title: Penalty for certain offences
 Status: in_force
 Sub-section (1): Where a taxable person commits offenses such as supplying goods without invoice, issuing invoice without supply, or failing to pay tax collected beyond three months, he shall be liable to pay a penalty of ten thousand rupees or an amount equivalent to the tax evaded or not paid, whichever is higher.
 
+---
+
+Section 62
+Title: Assessment of non-filers of returns
+Status: in_force
+Sub-section (1): Notwithstanding anything to the contrary contained in section 73 or section 74, where a registered person fails to furnish the return under section 39 or section 45, even after the service of a notice under section 46, the proper officer may proceed to assess the tax liability of the said person to the best of his judgement taking into account all the relevant material which is available or which he has gathered and issue an assessment order within a period of five years from the date specified under section 44.
+
+---
+
+Section 79
+Title: Recovery of tax
+Status: in_force
+Sub-section (1): Where any amount payable by a person to the Government under any of the provisions of this Act or the rules made thereunder is not paid, the proper officer shall proceed to recover the amount by one or more of the following modes, namely:— (a) deduct the amount from any money owing to such person; (b) recover by detaining and selling any goods belonging to such person; (c) require any other person from whom money is due to pay to the Government; (d) distrain any movable or immovable property belonging to such person.
+
