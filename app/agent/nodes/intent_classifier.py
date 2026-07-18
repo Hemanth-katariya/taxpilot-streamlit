@@ -29,6 +29,11 @@ def classify_intent(state: AgentState) -> Dict[str, Any]:
     query = state.get("query", "")
     q_lower = query.lower()
     
+    # If we are in an active follow-up loop, preserve the domain and follow-up status
+    if state.get("domain") and state.get("is_followup_required"):
+        logger.info(f"Preserving active domain '{state.get('domain')}' during follow-up conversation.")
+        return {"domain": state.get("domain")}
+    
     # Check explicit Statute Verification triggers first
     if (
         state.get("is_statute_verification") or

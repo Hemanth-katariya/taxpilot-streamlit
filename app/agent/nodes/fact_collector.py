@@ -25,16 +25,17 @@ def collect_facts(state: AgentState) -> Dict[str, Any]:
     # Extract turnover fact from current query or history
     has_turnover = "turnover" in history_facts
     if not has_turnover:
-        if any(w in q_lower for w in ["turnover", "lakh", "crore", "rs.", "rs ", "rupees"]) and re.search(r'\d+', q_lower):
-            has_turnover = True
+        is_fu = state.get("is_followup_required", False)
+        if (any(w in q_lower for w in ["turnover", "lakh", "crore", "rs.", "rs ", "rupees"]) or is_fu) and re.search(r'\d+', q_lower):
             history_facts["turnover"] = True
+            has_turnover = True
 
     # Extract business category / type from current query or history
     has_business_type = "business_type" in history_facts
     if not has_business_type:
-        if any(w in q_lower for w in ["manufacturer", "restaurant", "service provider", "trader", "supplier of goods", "supplier of services", "services"]):
-            has_business_type = True
+        if any(w in q_lower for w in ["manufact", "restaur", "serv", "trade", "suppl"]):
             history_facts["business_type"] = True
+            has_business_type = True
 
     # Extract state / location from current query or history
     has_state = "state" in history_facts
