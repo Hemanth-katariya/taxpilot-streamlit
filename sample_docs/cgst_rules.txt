@@ -1,0 +1,10 @@
+Act: Central Goods and Services Tax Rules, 2017
+Source Type: Rule
+Effective Date: 2017-07-01
+
+Rule 61
+Title: Form and manner of furnishing of return
+Status: in_force
+Sub-rule (1): Every registered person other than a person referred to in section 14 of the Integrated Goods and Services Tax Act, 2017 or an Input Service Distributor or a non-resident taxable person or a person paying tax under section 10 or section 51 or, as the case may be, under section 52 shall furnish a return in FORM GSTR-3B, electronically through the common portal either directly or through a Facilitation Centre notified by the Commissioner, as specified under sub-section (1) of section 39.
+Sub-rule (2): Every registered person required to furnish return, under sub-rule (1) shall, subject to the provisions of section 49, discharge his liability towards tax, interest, penalty, fees or any other amount payable under the Act or the provisions of this Chapter by debiting the electronic cash ledger or electronic credit ledger and include the details in FORM GSTR-3B.
+Sub-rule (3): Every registered person required to furnish return under sub-rule (1) shall also furnish the details of outward supplies of goods or services or both in FORM GSTR-1 electronically through the common portal.

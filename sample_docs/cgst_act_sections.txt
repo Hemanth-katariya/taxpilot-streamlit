@@ -1,0 +1,38 @@
+Act: Central Goods and Services Tax Act, 2017
+Source Type: Act
+Effective Date: 2017-07-01
+
+Section 9
+Title: Levy and collection of tax
+Status: in_force
+Sub-section (1): Subject to the provisions of sub-section (2), there shall be levied a tax called the central goods and services tax on all intra-State supplies of goods or services or both, except on the supply of alcoholic liquor for human consumption, on the value determined under section 15 and at such rates, not exceeding twenty per cent., as may be notified by the Government on the recommendations of the Council and collected in such manner as may be prescribed and shall be paid by the taxable person.
+Sub-section (2): The central tax on the supply of petroleum crude, high speed diesel, motor spirit (commonly known as petrol), natural gas and aviation turbine fuel shall be levied with effect from such date as may be notified by the Government on the recommendations of the Council.
+Sub-section (3): The Government may, on the recommendations of the Council, by notification, specify categories of supply of goods or services or both, the tax on which shall be paid on reverse charge basis by the recipient of such goods or services or both and all the provisions of this Act shall apply to such recipient as if he is the person liable for paying the tax in relation to the supply of such goods or services or both.
+Sub-section (4): The central tax in respect of the supply of taxable goods or services or both by a supplier, who is not registered, to a registered person shall be paid by such person on reverse charge basis as the recipient and all the provisions of this Act shall apply to such recipient as if he is the person liable for paying the tax in relation to the supply of such goods or services or both.
+
+---
+
+Section 10
+Title: Composition levy
+Status: in_force
+Sub-section (1): Notwithstanding anything to the contrary contained in this Act but subject to the provisions of sub-sections (3) and (4) of section 9, a registered person, whose aggregate turnover in the preceding financial year did not exceed one crore and fifty lakh rupees, may opt to pay, in lieu of the tax payable by him under sub-section (1) of section 9, an amount of tax calculated at such rate as may be prescribed, but not exceeding— (a) one-half per cent. of the turnover in State or turnover in Union territory in case of a manufacturer, (b) two and a half per cent. of the turnover in State or turnover in Union territory in case of persons engaged in making supplies referred to in clause (b) of paragraph 6 of Schedule II (restaurant services), and (c) half per cent. of the turnover in State or turnover in Union territory in case of other suppliers.
+Sub-section (2): The registered person shall be eligible to opt under sub-section (1), if— (a) he is not engaged in the supply of services other than supplies referred to in clause (b) of paragraph 6 of Schedule II; (b) he is not engaged in making any supply of goods which are not leviable to tax under this Act; (c) he is not engaged in making any inter-State outward supplies of goods; (d) he is not engaged in making any supply of goods through an electronic commerce operator who is required to collect tax at source under section 52; and (e) he is not a manufacturer of such goods as may be notified by the Government on the recommendations of the Council.
+Sub-section (2A): Notwithstanding anything to the contrary contained in this Act, but subject to the provisions of sub-sections (3) and (4) of section 9, a registered person, not eligible to opt to pay tax under sub-section (1) and sub-section (2), whose aggregate turnover in the preceding financial year did not exceed fifty lakh rupees, may opt to pay, in lieu of the tax payable by him under sub-section (1) of section 9, an amount of tax calculated at the rate of three per cent. of the turnover in State or turnover in Union territory (total six per cent including SGST).
+
+---
+
+Section 47
+Title: Levy of late fee
+Status: superseded
+Superseded By: Notification No. 19/2021-Central Tax
+Sub-section (1): Any registered person who fails to furnish the details of outward or inward supplies required under section 37 or section 38 or returns required under section 39 or section 45 by the due date shall pay a late fee of one hundred rupees for every day during which such failure continues subject to a maximum amount of five thousand rupees.
+Sub-section (2): Any registered person who fails to furnish the return required under section 44 by the due date shall pay a late fee of one hundred rupees for every day during which such failure continues subject to a maximum of an amount calculated at a quarter per cent. of his turnover in the State or Union territory.
+
+---
+
+Section 50
+Title: Interest on delayed payment of tax
+Status: in_force
+Sub-section (1): Every person who is liable to pay tax in accordance with the provisions of this Act or the rules made thereunder, but fails to pay the tax or any part thereof to the Government within the period prescribed, shall for the period for which the tax or any part thereof remains unpaid, pay, on his own, interest at such rate, not exceeding eighteen per cent., as may be notified by the Government on the recommendations of the Council: Provided that the interest on tax payable in respect of supplies made during a tax period and declared in the return for the said period furnished after the due date in accordance with the provisions of section 39, except where such return is furnished after commencement of any proceedings under section 73 or section 74 in respect of the said period, shall be levied on that portion of the tax that is paid by debiting the electronic cash ledger.
+Sub-section (2): The interest under sub-section (1) shall be calculated, in such manner as may be prescribed, from the day succeeding the day on which such tax was due to be paid.
+Sub-section (3): Where the input tax credit has been wrongly availed and utilised, the registered person shall pay interest on such input tax credit wrongly availed and utilised, at such rate not exceeding twenty-four per cent. as may be notified by the Government on the recommendations of the Council, and the interest shall be calculated, in such manner as may be prescribed, from the date of utilisation of such credit till the date of its payment.
