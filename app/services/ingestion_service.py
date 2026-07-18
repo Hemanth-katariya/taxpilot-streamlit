@@ -21,7 +21,7 @@ class IngestionService:
         chunks = []
         for fp in file_paths:
             text = extract_text_from_file(fp)
-            stype = "Notification" if "notification" in fp.lower() else ("Rule" if "rule" in fp.lower() else "Act")
+            stype = "Book" if ("handbook" in fp.lower() or "book" in fp.lower()) else ("Notification" if "notification" in fp.lower() else ("Rule" if "rule" in fp.lower() else "Act"))
             file_chunks = parse_legal_structure(text, default_source_type=stype)
             chunks.extend(file_chunks)
         return IngestionService.process_and_store_chunks(db, chunks)
@@ -32,8 +32,13 @@ class IngestionService:
             return {"status": "success", "chunks_ingested": 0, "details": ["No chunks found"]}
 
         # 1. Store/update metadata in PostgreSQL
+        seen_in_batch = set()
         for c in chunks:
-            existing = db.query(DocumentChunk).filter(DocumentChunk.chunk_id == c["chunk_id"]).first()
+            cid = c["chunk_id"]
+            if cid in seen_in_batch:
+                continue
+            seen_in_batch.add(cid)
+            existing = db.query(DocumentChunk).filter(DocumentChunk.chunk_id == cid).first()
             if existing:
                 existing.source_type = c["source_type"]
                 existing.section_number = c["section_number"]
@@ -44,7 +49,7 @@ class IngestionService:
                 existing.superseded_by = c.get("superseded_by")
             else:
                 db_chunk = DocumentChunk(
-                    chunk_id=c["chunk_id"],
+                    chunk_id=cid,
                     source_type=c["source_type"],
                     section_number=c["section_number"],
                     title=c.get("title"),
@@ -54,6 +59,7 @@ class IngestionService:
                     superseded_by=c.get("superseded_by")
                 )
                 db.add(db_chunk)
+                db.flush()
         db.commit()
 
         # 2. Sync all DB chunks to BM25 store and Qdrant

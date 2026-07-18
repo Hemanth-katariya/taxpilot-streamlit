@@ -36,6 +36,8 @@ def parse_legal_structure(text: str, default_source_type: str = "Act") -> List[D
     doc_source_type = default_source_type
     doc_effective_date = "2017-07-01"
     doc_act_name = "Central Goods and Services Tax Act, 2017"
+    if default_source_type == "Book":
+        doc_act_name = "Handbook of GST Law and Procedures"
 
     lines = text.splitlines()
     header_block = []
@@ -147,7 +149,7 @@ def parse_legal_structure(text: str, default_source_type: str = "Act") -> List[D
                         "superseded_by": superseded_by
                     })
 
-    return chunks
+    return deduplicate_chunk_ids(chunks)
 
 
 def generate_chunk_id(act_name: str, section_str: str, sub_str: Optional[str] = None) -> str:
@@ -162,6 +164,20 @@ def generate_chunk_id(act_name: str, section_str: str, sub_str: Optional[str] = 
     return f"{base}_{sec}"
 
 
+def deduplicate_chunk_ids(chunks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    seen = set()
+    counts = {}
+    for c in chunks:
+        base = c["chunk_id"]
+        cand = base
+        while cand in seen:
+            counts[base] = counts.get(base, 1) + 1
+            cand = f"{base}_{counts[base]}"
+        seen.add(cand)
+        c["chunk_id"] = cand
+    return chunks
+
+
 def parse_directory(dir_path: str) -> List[Dict[str, Any]]:
     """
     Parse all files (.txt and .pdf) in a given directory into legal structure chunks.
@@ -174,8 +190,8 @@ def parse_directory(dir_path: str) -> List[Dict[str, Any]]:
         file_path = os.path.join(dir_path, filename)
         if os.path.isfile(file_path) and (filename.endswith(".txt") or filename.endswith(".pdf")):
             text = extract_text_from_file(file_path)
-            stype = "Notification" if "notification" in filename.lower() else ("Rule" if "rule" in filename.lower() else "Act")
+            stype = "Book" if ("handbook" in filename.lower() or "book" in filename.lower()) else ("Notification" if "notification" in filename.lower() else ("Rule" if "rule" in filename.lower() else "Act"))
             file_chunks = parse_legal_structure(text, default_source_type=stype)
             all_chunks.extend(file_chunks)
 
-    return all_chunks
+    return deduplicate_chunk_ids(all_chunks)

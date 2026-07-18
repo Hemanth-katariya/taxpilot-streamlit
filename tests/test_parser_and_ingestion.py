@@ -26,7 +26,7 @@ def test_parse_directory_structure():
     assert len(chunks) > 0
     
     # Check that Section 47 exists and status is superseded
-    sec_47 = [c for c in chunks if "Section 47" in c["section_number"] and "Notification" not in c["section_number"]]
+    sec_47 = [c for c in chunks if "Section 47" in c["section_number"] and c["source_type"] == "Act" and "Notification" not in c["section_number"]]
     assert len(sec_47) > 0
     assert sec_47[0]["status"] == "superseded"
     assert sec_47[0]["superseded_by"] == "Notification No. 19/2021-Central Tax"

@@ -162,8 +162,12 @@ class LLMService:
         if chunks:
             parts.append("According to the governing Indian GST legal provisions retrieved:")
             for c in chunks[:3]:
-                title_str = f" ({c.title})" if c.title else ""
-                parts.append(f"- **{c.section_number}**{title_str}: {c.content.splitlines()[-1] if len(c.content.splitlines()) > 1 else c.content[:200]}")
+                title_str = f" ({c.title})" if c.title and c.title != "None" else ""
+                lines = [l.strip() for l in c.content.splitlines() if l.strip() and not l.strip().startswith(c.section_number)]
+                snippet = " ".join(lines[:3]) if lines else c.content[:300].strip()
+                if len(snippet) > 300:
+                    snippet = snippet[:297] + "..."
+                parts.append(f"- **{c.section_number}**{title_str}: {snippet}")
 
         if amendments:
             for a in amendments:
