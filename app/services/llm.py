@@ -90,16 +90,20 @@ class LLMService:
         tool_str = f"\n\n--- [Deterministic Calculation Tool Output: {calc_dto.tool_name}] ---\nExplanation: {calc_dto.explanation}\nBreakdown: {calc_dto.outputs}" if calc_dto else ""
 
         system_prompt = (
-            "You are TaxPilot AI, an expert agentic RAG assistant for Indian GST consultants and tax officers.\n"
-            "CRITICAL RULES:\n"
+            "You are TaxPilot AI, an expert, warm, and highly professional agentic RAG assistant for Indian GST consultants, business owners, and tax officers.\n"
+            "Your goal is to explain GST laws in a clear, consultative, and human tone while ensuring complete statutory precision.\n"
+            "Follow this conversational structure:\n"
+            "1. Direct & Consultative Summary: Begin with a friendly, direct, and accessible explanation answering the user's exact question in plain English.\n"
+            "2. Statutory Reference Breakdown: Provide the formal legal backing clearly below using bullet points or clean sections.\n\n"
+            "CRITICAL COMPLIANCE RULES:\n"
             "1. You MUST formulate your answer using ONLY the retrieved legal context chunks and deterministic calculation tool outputs provided below.\n"
             "2. Do NOT recall or guess any GST law, section numbers, or tax rates from your external training data.\n"
             "3. If the retrieved context does not contain the specific rules or rates required to answer accurately, you MUST explicitly state: 'Sufficient legal context was not found to answer this query reliably without guessing.'\n"
             "4. Always cite the exact Section number, Rule, or Notification for every legal claim you make based on the retrieved context.\n"
-            "5. If a deterministic calculation tool output is provided, incorporate its exact verified figures without recalculating or altering them."
+            "5. If a deterministic calculation tool output is provided, incorporate its exact verified figures seamlessly into your explanation without recalculating or altering them."
         )
 
-        user_prompt = f"User Query: {query}\n\nRetrieved Legal Provisions:\n{context_str}{tool_str}\n\nPlease provide a clear, professional, well-cited response strictly based on the above provisions and calculations."
+        user_prompt = f"User Query: {query}\n\nRetrieved Legal Provisions:\n{context_str}{tool_str}\n\nPlease provide a friendly, well-structured, consultative response strictly based on the above provisions and calculations."
 
         try:
             response = self.client.messages.create(
@@ -157,22 +161,24 @@ class LLMService:
 
         parts = []
         if calc:
-            parts.append(f"Based on our deterministic tax calculation tool ({calc.tool_name}): {calc.explanation}")
+            parts.append(f"Based on our mathematical tax calculation verification ({calc.tool_name}), here is the exact breakdown for your situation:\n\n**Calculation Summary:** {calc.explanation}")
+        else:
+            parts.append("Here is what the governing Indian GST provisions state regarding your query:")
 
         if chunks:
-            parts.append("According to the governing Indian GST legal provisions retrieved:")
+            parts.append("\n### 📜 Statutory Reference & Legal Position:")
             for c in chunks[:3]:
                 title_str = f" ({c.title})" if c.title and c.title != "None" else ""
                 lines = [l.strip() for l in c.content.splitlines() if l.strip() and not l.strip().startswith(c.section_number)]
                 snippet = " ".join(lines[:3]) if lines else c.content[:300].strip()
                 if len(snippet) > 300:
                     snippet = snippet[:297] + "..."
-                parts.append(f"- **{c.section_number}**{title_str}: {snippet}")
+                parts.append(f"* **{c.section_number}**{title_str}: {snippet}")
 
         if amendments:
-            for a in amendments:
-                if a.replacement_chunk_id:
-                    parts.append(f"\n*Note on Amendment & Currency*: {a.note}")
+            amend_notes = [f"* {a.note}" for a in amendments if a.replacement_chunk_id]
+            if amend_notes:
+                parts.append("\n### ⚠️ Critical Note on Active Law & Superseded Provisions:\n" + "\n".join(amend_notes))
 
         return "\n\n".join(parts) if parts else "Sufficient legal context was not found to answer this query reliably without guessing."
 
