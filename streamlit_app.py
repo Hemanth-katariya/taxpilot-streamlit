@@ -61,9 +61,9 @@ def init_embedded_engine():
     return True
 
 if execution_mode.startswith("🚀"):
-    with st.sidebar.status("Setting up Embedded LangGraph Engine...", expanded=False) as status:
+    with st.sidebar.spinner("Setting up Embedded LangGraph Engine..."):
         init_embedded_engine()
-        status.update(label="🟢 Embedded Engine Ready", state="complete")
+    st.sidebar.success("🟢 Embedded Engine Ready")
 else:
     try:
         health_res = requests.get(f"{API_BASE_URL}/health", timeout=3)
